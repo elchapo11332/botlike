@@ -1,0 +1,15 @@
+name: token-tracker
+services:
+  - name: bot
+    type: web
+    env:
+      - key: BOT_TOKEN
+        value: "YOUR_TELEGRAM_BOT_TOKEN"
+    ports:
+      - port: 8080
+        http: true
+    build:
+      type: docker
+      dockerfile: Dockerfile
+    run:
+      command: python main.py
